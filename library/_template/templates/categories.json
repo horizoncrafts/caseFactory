@@ -1,0 +1,14 @@
+[
+  {"id": "cat-1", "name": "Hardware"},
+  {"id": "cat-2", "name": "Software"},
+  {"id": "cat-3", "name": "Services"},
+  {"id": "cat-4", "name": "Training"},
+  {"id": "cat-5", "name": "Support"},
+  {"id": "cat-6", "name": "Licenses"},
+  {"id": "cat-7", "name": "Accessories"},
+  {"id": "cat-8", "name": "Cloud"},
+  {"id": "cat-9", "name": "Consulting"},
+  {"id": "cat-10", "name": "Networking"},
+  {"id": "cat-11", "name": "Security"},
+  {"id": "cat-12", "name": "Storage"}
+]

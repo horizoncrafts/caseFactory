@@ -1,0 +1,21 @@
+# Manifest of a mockup. Copy this directory to library/mockups/<name>/ and adapt.
+name: example
+service: Example SaaS
+description: Minimal working mockup that demonstrates the library conventions.
+
+# Host port suggested for compose; the container always listens on 8000.
+port: 8000
+
+api_versions: [v1]
+default_api_version: v1
+
+# One data file per entity: <data dir>/<entity>.json holding a JSON array of records.
+# Each record is validated against data_schema/<entity>.schema.json.
+# `references` maps a field (scalar or list) to the entity whose id it must point to.
+entities:
+  categories:
+    id_field: id
+  items:
+    id_field: id
+    references:
+      category_id: categories
