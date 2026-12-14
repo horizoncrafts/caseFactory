@@ -5,7 +5,7 @@ from dlt.sources.rest_api import RESTAPIConfig
 PAGE_SIZE = 10
 
 
-def rest_api_config(base_url: str, token: str) -> RESTAPIConfig:
+def rest_api_config(base_url: str, token: str, initial_value: str = "1970-01-01T00:00:00Z") -> RESTAPIConfig:
     return {
         "client": {
             "base_url": f"{base_url}/v1/",
@@ -31,7 +31,7 @@ def rest_api_config(base_url: str, token: str) -> RESTAPIConfig:
                         "updated_since": {
                             "type": "incremental",
                             "cursor_path": "updated_at",
-                            "initial_value": "1970-01-01T00:00:00Z",
+                            "initial_value": initial_value,
                         },
                     },
                 },

@@ -22,7 +22,7 @@ entities with id fields and cross-entity references.
 - `VERSION`: content hash of the mockup directory.
 - Data: one `<entity>.json` file per entity, holding a JSON array, read from `/data` (`MOCKUP_DATA_DIR`).
 It is validated against `data_schema/<entity>.schema.json` and the references at startup; invalid
-data stops the mockup. Writes are in memory only.
+data stops the mockup. Mockups are read-only. To change data, restart the mockup on a different data directory.
 - `docs/SCHEMA.md` documents the source data; `templates/` holds a complete example dataset, sized
 larger than one page of results.
 - Behave like the real API: path-versioned routes, auth headers (any bearer token unless

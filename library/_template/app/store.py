@@ -1,4 +1,4 @@
-"""In-memory store seeded from the data directory at startup. Writes are never persisted."""
+"""Read-only store loaded from the data directory at startup."""
 
 import json
 from pathlib import Path
@@ -67,11 +67,6 @@ class Store:
 
     def count(self, entity: str) -> int:
         return len(self._entities[entity])
-
-    def update(self, entity: str, record_id: str, changes: Record) -> Record:
-        record = self._entities[entity][str(record_id)]
-        record.update(changes)
-        return record
 
 
 def _read_records(path: Path, problems: list[str]) -> list[Any]:

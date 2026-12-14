@@ -5,13 +5,15 @@ service, vendored under tests/dlt_sources/ with its base URL pointed at the mock
 custom dlt source when redirecting the verified source is too fragile.
 """
 
-import httpx
+from datetime import datetime
+
 import pytest
 from dlt.sources.rest_api import rest_api_source
 
-from tests.conftest import AUTH_HEADERS, TEST_TOKEN
+from tests.conftest import TEST_TOKEN
 from tests.dlt_rest_api_config import rest_api_config
-from tests.support.dlt_helpers import assert_rows_match, loaded_row_counts, make_pipeline, table_rows
+from tests.support.dlt_helpers import assert_rows_match, make_pipeline, table_rows
+from tests.support.live_server import serve
 
 
 def test_full_load_matches_data_files(live_server, dataset, tmp_path):
@@ -31,22 +33,28 @@ def test_full_load_matches_data_files(live_server, dataset, tmp_path):
     assert loaded_tags == expected_tags
 
 
-def test_incremental_load_picks_up_only_changed_records(live_server, dataset, tmp_path):
+def test_incremental_cursor_filters_by_updated_since(app, dataset, tmp_path):
+    """dlt sends its cursor as `updated_since`, and only items updated since then load."""
     if not dataset["items"]:
         pytest.skip("no items")
-    config = rest_api_config(live_server, TEST_TOKEN)
+    timestamps = sorted(r["updated_at"] for r in dataset["items"])
+    since = timestamps[len(timestamps) // 2]
+    sent: list[str | None] = []
+
+    @app.middleware("http")
+    async def record_updated_since(request, call_next):
+        if request.url.path == "/v1/items":
+            sent.append(request.query_params.get("updated_since"))
+        return await call_next(request)
+
     pipeline = make_pipeline("example_rest_api_incremental", tmp_path)
+    with serve(app) as base_url:
+        pipeline.run(rest_api_source(rest_api_config(base_url, TEST_TOKEN, initial_value=since)))
 
-    pipeline.run(rest_api_source(config))
-    assert loaded_row_counts(pipeline)["items"] == len(dataset["items"])
+    assert sent and all(v is not None and parse(v) == parse(since) for v in sent), sent
+    expected = {r["id"] for r in dataset["items"] if parse(r["updated_at"]) >= parse(since)}
+    assert {row["id"] for row in table_rows(pipeline, "items")} == expected
 
-    target = dataset["items"][0]["id"]
-    httpx.patch(
-        f"{live_server}/v1/items/{target}", json={"name": "Renamed"}, headers=AUTH_HEADERS
-    ).raise_for_status()
 
-    pipeline.run(rest_api_source(config))
-    assert loaded_row_counts(pipeline).get("items") == 1
-    renamed = [row for row in table_rows(pipeline, "items") if row["id"] == target]
-    assert [row["name"] for row in renamed] == ["Renamed"]
-    assert len(table_rows(pipeline, "items")) == len(dataset["items"])
+def parse(value: str) -> datetime:
+    return datetime.fromisoformat(value)

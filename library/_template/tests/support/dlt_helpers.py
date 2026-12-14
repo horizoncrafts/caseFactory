@@ -28,11 +28,6 @@ def table_rows(pipeline: dlt.Pipeline, table: str) -> list[dict[str, Any]]:
             return [dict(zip(columns, row)) for row in cursor.fetchall()]
 
 
-def loaded_row_counts(pipeline: dlt.Pipeline) -> dict[str, int]:
-    """Rows per table in the most recent run."""
-    return dict(pipeline.last_trace.last_normalize_info.row_counts)
-
-
 def assert_rows_match(expected: list[dict[str, Any]], rows: list[dict[str, Any]], key: str) -> None:
     """Every expected record was loaded once with equal scalar fields.
 

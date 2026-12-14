@@ -111,32 +111,6 @@ def test_unknown_route_uses_error_shape(client):
     assert_error(client.get("/v1/nothing-here"), 404, "NOT_FOUND")
 
 
-# Writes
-
-
-def test_patch_updates_fields_and_bumps_updated_at(client, dataset):
-    if not dataset["items"]:
-        pytest.skip("no items")
-    record = dataset["items"][0]
-    response = client.patch(f"/v1/items/{record['id']}", json={"name": "Renamed"})
-    assert response.status_code == 200
-    updated = response.json()
-    assert updated["name"] == "Renamed"
-    assert parse(updated["updated_at"]) > max(parse(r["updated_at"]) for r in dataset["items"])
-    assert client.get(f"/v1/items/{record['id']}").json() == updated
-
-
-def test_patch_rejects_unknown_fields(client, dataset):
-    if not dataset["items"]:
-        pytest.skip("no items")
-    response = client.patch(f"/v1/items/{dataset['items'][0]['id']}", json={"colour": "red"})
-    assert_error(response, 400, "VALIDATION_ERROR")
-
-
-def test_patch_missing_record_is_404(client):
-    assert_error(client.patch("/v1/items/does-not-exist", json={"name": "x"}), 404, "NOT_FOUND")
-
-
 # Discovery
 
 

@@ -2,7 +2,7 @@
 
 Working skeleton for new mockups. It mocks a tiny "Example SaaS" API with `categories` and `items`,
 and demonstrates every library convention: manifest, data loading and validation, bearer auth,
-error shape, cursor paging, an incremental filter, an in-memory write, discovery endpoints,
+error shape, cursor paging, an incremental filter, discovery endpoints,
 and the four-layer test suite.
 
 To start a new mockup, copy this directory to `library/mockups/<name>/` and replace the example
@@ -16,7 +16,6 @@ entities, routers, schemas, templates, docs, and tests with the real service's.
 | GET | `/v1/categories/{id}` | |
 | GET | `/v1/items` | `limit`, `after`, `updated_since` (inclusive) |
 | GET | `/v1/items/{id}` | |
-| PATCH | `/v1/items/{id}` | `name`, `price`, `tags`; bumps `updated_at`; in memory only |
 | GET | `/__mockup/info` | No auth. Name, version, API versions, entity counts |
 | GET | `/__mockup/health` | No auth |
 
