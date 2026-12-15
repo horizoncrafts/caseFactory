@@ -1,0 +1,7 @@
+name: replace-me
+services: {}
+# Replace {} with one entry per copied mockup, for example:
+#   example:
+#     build: ./mockups/example
+#     ports: ["127.0.0.1:8100:8000"]
+#     volumes: ["./data/example:/data:ro"]

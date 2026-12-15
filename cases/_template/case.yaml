@@ -1,0 +1,8 @@
+name: replace-me
+description: "Describe the company and the integration under test."
+
+# Every value at "from" must exist at "to". Paths start with the Compose service name.
+# Example:
+#   - from: hubspot.owners.email
+#     to: jira.users.emailAddress
+cross_references: []

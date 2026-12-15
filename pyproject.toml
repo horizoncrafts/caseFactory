@@ -21,3 +21,7 @@ mockups = [
 [tool.uv]
 package = false
 default-groups = ["dev", "mockups"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

@@ -4,7 +4,8 @@ Read `README.md` first for the concepts: case, mockup, Mockup Library.
 
 ## Rules
 
-- **When there are edits to a mockup code inside a case** (`cases/<case>/mockups/`, `cases/<case>/runtime/`) remember to add annotation in its VERSION file.
+- **Annotate local edits** to copies in `cases/<case>/mockups/` or `cases/<case>/runtime/`
+  below the original hash in `VERSION`. Never overwrite annotated copies without approval.
 - **Mockups are self-contained.** No imports between mockups and no shared runtime package; a mockup
 directory must work after being copied anywhere. Shared helpers come from `library/_template/`.
 - **Every mockup change keeps its test suite green** and gets a `CHANGELOG.md` entry. Flag entries that
@@ -13,13 +14,23 @@ change `data_schema/` with **Data schema change** and describe how to migrate ca
 validates a case's data via `MOCKUP_DATA_DIR`.
 - Run each mockup's suite in its own pytest process, from the mockup directory.
 
+## Cases
+
+Use [build-case](skills/build-case/SKILL.md) to create a case from `cases/_template/`.
+Use [upgrade-case](skills/upgrade-case/SKILL.md) to replace mockups in a staged copy.
+Both workflows use the same [case checks](skills/build-case/SKILL.md#verify-a-case).
+Keep data outside the copied code. Declare cross-service links in `case.yaml` under
+`cross_references`. The copied suites check schemas and internal references.
+
 ## Mockup conventions
 
 See `library/_template/` for a working example of each convention.
 
 - `mockup.yaml`: name, service, API versions (default is the newest), suggested host port, and
 entities with id fields and cross-entity references.
-- `VERSION`: content hash of the mockup directory.
+- After changing a library component, run `uv run scripts/version.py DIRECTORY --write`,
+  then head its `CHANGELOG.md` entry with the new hash. `VERSION` and `CHANGELOG.md` are
+  excluded from the hash. Omit `--write` to check a directory without changing it.
 - Data: one `<entity>.json` file per entity, holding a JSON array, read from `/data` (`MOCKUP_DATA_DIR`).
 It is validated against `data_schema/<entity>.schema.json` and the references at startup; invalid
 data stops the mockup. Mockups are read-only. To change data, restart the mockup on a different data directory.
