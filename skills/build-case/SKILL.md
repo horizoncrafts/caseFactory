@@ -27,31 +27,14 @@ Read `README.md` and `AGENTS.md` at the repo root. For an existing case, use
 
 ## Verify a case
 
-From the repo root, set `case_dir` to the absolute path of the case or staged copy.
-Stop at the first failure. Run each copied suite in its own process.
+Run from the repo root, using a case name or a path to a staged case:
 
 ```bash
-(
-set -e
 uv sync --locked
-CASE_DIR="${case_dir:?set the absolute case path}" uv run pytest -q tests/test_cases.py
-python_bin="$PWD/.venv/bin/python"
-for mockup in "$case_dir"/mockups/*/; do
-  service=$(basename "$mockup")
-  (cd "$mockup" && MOCKUP_DATA_DIR="$case_dir/data/$service" "$python_bin" -m pytest -q)
-done
-)
+bash scripts/verify_case.sh NAME --compose
 ```
 
-The layout test includes the cross-service check. Confirm the dlt tests ran against the
-case data. In the case directory, use a fresh Compose project name for this test.
+Without `--compose`, this checks layout, data, cross-service references and dlt over live
+HTTP without testing containers. With it, the script starts an isolated Compose project,
+checks each service's startup, discovery and sample list responses, then tears it down.
 Never stop an existing project to free a port.
-
-```bash
-project="case-check-$$"
-docker compose -p "$project" config --quiet && docker compose -p "$project" up --build --wait
-```
-
-Check `/__mockup/health`, `/__mockup/info`, and an authenticated list request for each
-service. Compare the version's first line, entity counts, and returned records to the
-copied files. Run `docker compose -p "$project" down` even if startup fails.

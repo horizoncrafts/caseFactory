@@ -56,3 +56,21 @@ cd library/_template && uv run pytest        # a mockup's suite
 
 Run each mockup's suite in its own pytest process; every mockup has its own `app` package.
 See [Verify a case](skills/build-case/SKILL.md#verify-a-case) for staged and case data checks.
+
+## Verify a case
+
+From the repository root:
+
+```bash
+uv sync --locked
+bash scripts/verify_case.sh northstar-saas
+bash scripts/verify_case.sh harbor-learning
+```
+
+[Northstar SaaS](cases/northstar-saas/) reconciles subscription billing with CRM contacts.
+[Harbor Learning](cases/harbor-learning/) models training enrollment and installment billing.
+Both include their own versioned HubSpot and Stripe mockups and synthetic data.
+
+The verifier checks case layout, cross-service links, and each mockup's live HTTP and dlt suites.
+Add `--compose` to also build and start the case in an isolated Docker Compose project, check its
+running endpoints, and shut it down. Native verification alone does not test the containers.

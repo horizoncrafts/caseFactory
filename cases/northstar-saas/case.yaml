@@ -1,0 +1,7 @@
+name: northstar-saas
+description: A B2B analytics vendor reconciles paid subscriptions with CRM buyers.
+cross_references:
+- from: stripe.customers.metadata.hubspot_contact_id
+  to: hubspot.contacts.id
+- from: stripe.customers.email
+  to: hubspot.contacts.properties.email

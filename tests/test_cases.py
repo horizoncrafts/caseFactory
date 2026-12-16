@@ -46,7 +46,10 @@ def check_layout(case: Path):
 
 def test_cases():
     if target := os.environ.get("CASE_DIR"):
-        check_layout(Path(target))
+        case = Path(target)
+        check_layout(case)
+        if os.environ.get("CASE_COMPOSE_RUNNING") == "1":
+            check_running_case(case)
         return
     for case in TEMPLATE.parent.iterdir():
         if case.is_dir() and case != TEMPLATE and not case.name.startswith("."):
@@ -70,3 +73,40 @@ def test_populate_template(tmp_path):
     }
     (case / "compose.yaml").write_text(yaml.safe_dump(compose))
     check_layout(case)
+
+
+def check_running_case(case):
+    """Smoke-test the case started by verify_case.sh --compose."""
+    import json
+    from urllib.request import ProxyHandler, Request, build_opener
+
+    services = yaml.safe_load((case / "compose.yaml").read_text())["services"]
+    http = build_opener(ProxyHandler({}))
+
+    for name, service in services.items():
+        [mapping] = service["ports"]
+        url = f"http://127.0.0.1:{mapping.split(':')[-2]}"
+        mockup = case / "mockups" / name
+        manifest = yaml.safe_load((mockup / "mockup.yaml").read_text())
+        data = {entity: json.loads((case / "data" / name / f"{entity}.json").read_text())
+                for entity in manifest["entities"]}
+
+        def get(path):
+            env = service.get("environment", {})
+            if isinstance(env, list):
+                env = dict(item.split("=", 1) for item in env if "=" in item)
+            token = env.get("MOCKUP_TOKEN") or "case-check"
+            request = Request(url + path, headers={"Authorization": f"Bearer {token}"})
+            with http.open(request, timeout=5) as response:
+                return json.load(response)
+
+        assert get("/__mockup/health") == {"status": "ok"}
+        info = get("/__mockup/info")
+        assert info["name"] == name
+        assert info["version"] == (mockup / "VERSION").read_text().splitlines()[0]
+        assert info["entities"] == {entity: len(rows) for entity, rows in data.items()}
+        for entity, spec in manifest["entities"].items():
+            path = spec.get("list_path", f"/{manifest['default_api_version']}/{entity}")
+            rows = get(f"{path}?limit=2")[manifest.get("list_key", "results")]
+            visible = [record for record in data[entity] if not record.get("archived")]
+            assert len(rows) == min(2, len(visible)) and all(record in visible for record in rows)

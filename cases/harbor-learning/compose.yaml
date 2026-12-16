@@ -1,0 +1,14 @@
+name: harbor-learning
+services:
+  hubspot:
+    build: ./mockups/hubspot
+    ports:
+    - 127.0.0.1:8121:8000
+    volumes:
+    - ./data/hubspot:/data:ro
+  stripe:
+    build: ./mockups/stripe
+    ports:
+    - 127.0.0.1:8122:8000
+    volumes:
+    - ./data/stripe:/data:ro

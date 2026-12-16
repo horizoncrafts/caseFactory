@@ -1,0 +1,14 @@
+name: northstar-saas
+services:
+  hubspot:
+    build: ./mockups/hubspot
+    ports:
+    - 127.0.0.1:8111:8000
+    volumes:
+    - ./data/hubspot:/data:ro
+  stripe:
+    build: ./mockups/stripe
+    ports:
+    - 127.0.0.1:8112:8000
+    volumes:
+    - ./data/stripe:/data:ro

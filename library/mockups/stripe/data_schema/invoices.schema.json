@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^in_[A-Za-z0-9]+$"
+    },
+    "object": {
+      "const": "invoice"
+    },
+    "customer": {
+      "type": "string",
+      "pattern": "^cus_[A-Za-z0-9]+$"
+    },
+    "created": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "livemode": {
+      "const": false
+    },
+    "currency": {
+      "type": "string",
+      "pattern": "^[a-z]{3}$"
+    },
+    "status": {
+      "enum": [
+        "paid",
+        "open",
+        "void"
+      ]
+    },
+    "total": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "amount_paid": {
+      "type": "integer",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "id",
+    "object",
+    "customer",
+    "created",
+    "livemode",
+    "currency",
+    "status",
+    "total",
+    "amount_paid"
+  ],
+  "additionalProperties": false
+}

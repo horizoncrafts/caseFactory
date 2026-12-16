@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^cus_[A-Za-z0-9]+$"
+    },
+    "object": {
+      "const": "customer"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "name": {
+      "type": "string"
+    },
+    "created": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "livemode": {
+      "const": false
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "hubspot_contact_id": {
+          "type": "string",
+          "pattern": "^[1-9][0-9]*$"
+        }
+      },
+      "required": [
+        "hubspot_contact_id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "id",
+    "object",
+    "email",
+    "name",
+    "created",
+    "livemode",
+    "metadata"
+  ],
+  "additionalProperties": false
+}
