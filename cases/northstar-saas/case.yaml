@@ -5,4 +5,3 @@ cross_references:
   to: hubspot.contacts.id
 - from: stripe.customers.email
   to: hubspot.contacts.properties.email
-demo_profile: northstar-saas

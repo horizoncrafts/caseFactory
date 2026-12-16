@@ -11,7 +11,7 @@ A B2B analytics vendor reconciles paid subscriptions with CRM buyers.
 - HubSpot companies are independent source objects, not a joined company hierarchy in this scope.
 
 ## Data assumptions
-- Everything is synthetic and fixed-seed by construction. Domains end in `.example`.
+- Everything in the checked-in snapshot is synthetic. Domains end in `.example`.
 - Cohorts: monthly, annual. Currencies: usd, eur.
 - Cases include unbilled contacts and paid, open and void invoices. No webhooks or writes.
 - Practice: report paid value by CRM cohort and currency, then identify contacts with no
