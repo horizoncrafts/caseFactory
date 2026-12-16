@@ -1,0 +1,266 @@
+[
+  {
+    "id": "cus_0001",
+    "object": "customer",
+    "email": "individual.001@harbor.example",
+    "name": "Contact001 Individual",
+    "created": 1743552000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2001"
+    }
+  },
+  {
+    "id": "cus_0002",
+    "object": "customer",
+    "email": "sponsored.002@harbor.example",
+    "name": "Contact002 Sponsored",
+    "created": 1743638400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2002"
+    }
+  },
+  {
+    "id": "cus_0003",
+    "object": "customer",
+    "email": "installment.003@harbor.example",
+    "name": "Contact003 Installment",
+    "created": 1743724800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2003"
+    }
+  },
+  {
+    "id": "cus_0004",
+    "object": "customer",
+    "email": "individual.004@harbor.example",
+    "name": "Contact004 Individual",
+    "created": 1743811200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2004"
+    }
+  },
+  {
+    "id": "cus_0005",
+    "object": "customer",
+    "email": "sponsored.005@harbor.example",
+    "name": "Contact005 Sponsored",
+    "created": 1743897600,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2005"
+    }
+  },
+  {
+    "id": "cus_0006",
+    "object": "customer",
+    "email": "installment.006@harbor.example",
+    "name": "Contact006 Installment",
+    "created": 1743984000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2006"
+    }
+  },
+  {
+    "id": "cus_0007",
+    "object": "customer",
+    "email": "individual.007@harbor.example",
+    "name": "Contact007 Individual",
+    "created": 1744070400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2007"
+    }
+  },
+  {
+    "id": "cus_0008",
+    "object": "customer",
+    "email": "sponsored.008@harbor.example",
+    "name": "Contact008 Sponsored",
+    "created": 1744156800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2008"
+    }
+  },
+  {
+    "id": "cus_0009",
+    "object": "customer",
+    "email": "installment.009@harbor.example",
+    "name": "Contact009 Installment",
+    "created": 1744243200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2009"
+    }
+  },
+  {
+    "id": "cus_0010",
+    "object": "customer",
+    "email": "individual.010@harbor.example",
+    "name": "Contact010 Individual",
+    "created": 1744329600,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2010"
+    }
+  },
+  {
+    "id": "cus_0011",
+    "object": "customer",
+    "email": "sponsored.011@harbor.example",
+    "name": "Contact011 Sponsored",
+    "created": 1744416000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2011"
+    }
+  },
+  {
+    "id": "cus_0012",
+    "object": "customer",
+    "email": "installment.012@harbor.example",
+    "name": "Contact012 Installment",
+    "created": 1744502400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2012"
+    }
+  },
+  {
+    "id": "cus_0013",
+    "object": "customer",
+    "email": "individual.013@harbor.example",
+    "name": "Contact013 Individual",
+    "created": 1744588800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2013"
+    }
+  },
+  {
+    "id": "cus_0014",
+    "object": "customer",
+    "email": "sponsored.014@harbor.example",
+    "name": "Contact014 Sponsored",
+    "created": 1744675200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2014"
+    }
+  },
+  {
+    "id": "cus_0015",
+    "object": "customer",
+    "email": "installment.015@harbor.example",
+    "name": "Contact015 Installment",
+    "created": 1744761600,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2015"
+    }
+  },
+  {
+    "id": "cus_0016",
+    "object": "customer",
+    "email": "individual.016@harbor.example",
+    "name": "Contact016 Individual",
+    "created": 1744848000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2016"
+    }
+  },
+  {
+    "id": "cus_0017",
+    "object": "customer",
+    "email": "sponsored.017@harbor.example",
+    "name": "Contact017 Sponsored",
+    "created": 1744934400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2017"
+    }
+  },
+  {
+    "id": "cus_0018",
+    "object": "customer",
+    "email": "installment.018@harbor.example",
+    "name": "Contact018 Installment",
+    "created": 1745020800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2018"
+    }
+  },
+  {
+    "id": "cus_0019",
+    "object": "customer",
+    "email": "individual.019@harbor.example",
+    "name": "Contact019 Individual",
+    "created": 1745107200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2019"
+    }
+  },
+  {
+    "id": "cus_0020",
+    "object": "customer",
+    "email": "sponsored.020@harbor.example",
+    "name": "Contact020 Sponsored",
+    "created": 1745193600,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2020"
+    }
+  },
+  {
+    "id": "cus_0021",
+    "object": "customer",
+    "email": "installment.021@harbor.example",
+    "name": "Contact021 Installment",
+    "created": 1745280000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2021"
+    }
+  },
+  {
+    "id": "cus_0022",
+    "object": "customer",
+    "email": "individual.022@harbor.example",
+    "name": "Contact022 Individual",
+    "created": 1745366400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2022"
+    }
+  },
+  {
+    "id": "cus_0023",
+    "object": "customer",
+    "email": "sponsored.023@harbor.example",
+    "name": "Contact023 Sponsored",
+    "created": 1745452800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2023"
+    }
+  },
+  {
+    "id": "cus_0024",
+    "object": "customer",
+    "email": "installment.024@harbor.example",
+    "name": "Contact024 Installment",
+    "created": 1745539200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2024"
+    }
+  }
+]

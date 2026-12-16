@@ -1,0 +1,233 @@
+[
+  {
+    "id": "cus_0001",
+    "object": "customer",
+    "email": "monthly.001@northstar.example",
+    "name": "Contact001 Monthly",
+    "created": 1735776000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2001"
+    }
+  },
+  {
+    "id": "cus_0002",
+    "object": "customer",
+    "email": "annual.002@northstar.example",
+    "name": "Contact002 Annual",
+    "created": 1735862400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2002"
+    }
+  },
+  {
+    "id": "cus_0003",
+    "object": "customer",
+    "email": "monthly.003@northstar.example",
+    "name": "Contact003 Monthly",
+    "created": 1735948800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2003"
+    }
+  },
+  {
+    "id": "cus_0004",
+    "object": "customer",
+    "email": "annual.004@northstar.example",
+    "name": "Contact004 Annual",
+    "created": 1736035200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2004"
+    }
+  },
+  {
+    "id": "cus_0005",
+    "object": "customer",
+    "email": "monthly.005@northstar.example",
+    "name": "Contact005 Monthly",
+    "created": 1736121600,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2005"
+    }
+  },
+  {
+    "id": "cus_0006",
+    "object": "customer",
+    "email": "annual.006@northstar.example",
+    "name": "Contact006 Annual",
+    "created": 1736208000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2006"
+    }
+  },
+  {
+    "id": "cus_0007",
+    "object": "customer",
+    "email": "monthly.007@northstar.example",
+    "name": "Contact007 Monthly",
+    "created": 1736294400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2007"
+    }
+  },
+  {
+    "id": "cus_0008",
+    "object": "customer",
+    "email": "annual.008@northstar.example",
+    "name": "Contact008 Annual",
+    "created": 1736380800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2008"
+    }
+  },
+  {
+    "id": "cus_0009",
+    "object": "customer",
+    "email": "monthly.009@northstar.example",
+    "name": "Contact009 Monthly",
+    "created": 1736467200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2009"
+    }
+  },
+  {
+    "id": "cus_0010",
+    "object": "customer",
+    "email": "annual.010@northstar.example",
+    "name": "Contact010 Annual",
+    "created": 1736553600,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2010"
+    }
+  },
+  {
+    "id": "cus_0011",
+    "object": "customer",
+    "email": "monthly.011@northstar.example",
+    "name": "Contact011 Monthly",
+    "created": 1736640000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2011"
+    }
+  },
+  {
+    "id": "cus_0012",
+    "object": "customer",
+    "email": "annual.012@northstar.example",
+    "name": "Contact012 Annual",
+    "created": 1736726400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2012"
+    }
+  },
+  {
+    "id": "cus_0013",
+    "object": "customer",
+    "email": "monthly.013@northstar.example",
+    "name": "Contact013 Monthly",
+    "created": 1736812800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2013"
+    }
+  },
+  {
+    "id": "cus_0014",
+    "object": "customer",
+    "email": "annual.014@northstar.example",
+    "name": "Contact014 Annual",
+    "created": 1736899200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2014"
+    }
+  },
+  {
+    "id": "cus_0015",
+    "object": "customer",
+    "email": "monthly.015@northstar.example",
+    "name": "Contact015 Monthly",
+    "created": 1736985600,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2015"
+    }
+  },
+  {
+    "id": "cus_0016",
+    "object": "customer",
+    "email": "annual.016@northstar.example",
+    "name": "Contact016 Annual",
+    "created": 1737072000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2016"
+    }
+  },
+  {
+    "id": "cus_0017",
+    "object": "customer",
+    "email": "monthly.017@northstar.example",
+    "name": "Contact017 Monthly",
+    "created": 1737158400,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2017"
+    }
+  },
+  {
+    "id": "cus_0018",
+    "object": "customer",
+    "email": "annual.018@northstar.example",
+    "name": "Contact018 Annual",
+    "created": 1737244800,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2018"
+    }
+  },
+  {
+    "id": "cus_0019",
+    "object": "customer",
+    "email": "monthly.019@northstar.example",
+    "name": "Contact019 Monthly",
+    "created": 1737331200,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2019"
+    }
+  },
+  {
+    "id": "cus_0020",
+    "object": "customer",
+    "email": "annual.020@northstar.example",
+    "name": "Contact020 Annual",
+    "created": 1737417600,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2020"
+    }
+  },
+  {
+    "id": "cus_0021",
+    "object": "customer",
+    "email": "monthly.021@northstar.example",
+    "name": "Contact021 Monthly",
+    "created": 1737504000,
+    "livemode": false,
+    "metadata": {
+      "hubspot_contact_id": "2021"
+    }
+  }
+]

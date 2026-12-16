@@ -1,0 +1,288 @@
+[
+  {
+    "id": "2001",
+    "properties": {
+      "email": "monthly.001@northstar.example",
+      "firstname": "Contact001",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-02T00:00:00Z",
+    "updatedAt": "2025-01-03T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2002",
+    "properties": {
+      "email": "annual.002@northstar.example",
+      "firstname": "Contact002",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-03T00:00:00Z",
+    "updatedAt": "2025-01-04T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2003",
+    "properties": {
+      "email": "monthly.003@northstar.example",
+      "firstname": "Contact003",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-04T00:00:00Z",
+    "updatedAt": "2025-01-05T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2004",
+    "properties": {
+      "email": "annual.004@northstar.example",
+      "firstname": "Contact004",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-05T00:00:00Z",
+    "updatedAt": "2025-01-06T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2005",
+    "properties": {
+      "email": "monthly.005@northstar.example",
+      "firstname": "Contact005",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-06T00:00:00Z",
+    "updatedAt": "2025-01-07T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2006",
+    "properties": {
+      "email": "annual.006@northstar.example",
+      "firstname": "Contact006",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-07T00:00:00Z",
+    "updatedAt": "2025-01-08T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2007",
+    "properties": {
+      "email": "monthly.007@northstar.example",
+      "firstname": "Contact007",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-08T00:00:00Z",
+    "updatedAt": "2025-01-09T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2008",
+    "properties": {
+      "email": "annual.008@northstar.example",
+      "firstname": "Contact008",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-09T00:00:00Z",
+    "updatedAt": "2025-01-10T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2009",
+    "properties": {
+      "email": "monthly.009@northstar.example",
+      "firstname": "Contact009",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-10T00:00:00Z",
+    "updatedAt": "2025-01-11T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2010",
+    "properties": {
+      "email": "annual.010@northstar.example",
+      "firstname": "Contact010",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-11T00:00:00Z",
+    "updatedAt": "2025-01-12T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2011",
+    "properties": {
+      "email": "monthly.011@northstar.example",
+      "firstname": "Contact011",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-12T00:00:00Z",
+    "updatedAt": "2025-01-13T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2012",
+    "properties": {
+      "email": "annual.012@northstar.example",
+      "firstname": "Contact012",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-13T00:00:00Z",
+    "updatedAt": "2025-01-14T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2013",
+    "properties": {
+      "email": "monthly.013@northstar.example",
+      "firstname": "Contact013",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-14T00:00:00Z",
+    "updatedAt": "2025-01-15T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2014",
+    "properties": {
+      "email": "annual.014@northstar.example",
+      "firstname": "Contact014",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-15T00:00:00Z",
+    "updatedAt": "2025-01-16T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2015",
+    "properties": {
+      "email": "monthly.015@northstar.example",
+      "firstname": "Contact015",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-16T00:00:00Z",
+    "updatedAt": "2025-01-17T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2016",
+    "properties": {
+      "email": "annual.016@northstar.example",
+      "firstname": "Contact016",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-17T00:00:00Z",
+    "updatedAt": "2025-01-18T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2017",
+    "properties": {
+      "email": "monthly.017@northstar.example",
+      "firstname": "Contact017",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-18T00:00:00Z",
+    "updatedAt": "2025-01-19T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2018",
+    "properties": {
+      "email": "annual.018@northstar.example",
+      "firstname": "Contact018",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-19T00:00:00Z",
+    "updatedAt": "2025-01-20T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2019",
+    "properties": {
+      "email": "monthly.019@northstar.example",
+      "firstname": "Contact019",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-20T00:00:00Z",
+    "updatedAt": "2025-01-21T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2020",
+    "properties": {
+      "email": "annual.020@northstar.example",
+      "firstname": "Contact020",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-21T00:00:00Z",
+    "updatedAt": "2025-01-22T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2021",
+    "properties": {
+      "email": "monthly.021@northstar.example",
+      "firstname": "Contact021",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-22T00:00:00Z",
+    "updatedAt": "2025-01-23T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2022",
+    "properties": {
+      "email": "annual.022@northstar.example",
+      "firstname": "Contact022",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-23T00:00:00Z",
+    "updatedAt": "2025-01-24T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2023",
+    "properties": {
+      "email": "monthly.023@northstar.example",
+      "firstname": "Contact023",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-24T00:00:00Z",
+    "updatedAt": "2025-01-25T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2024",
+    "properties": {
+      "email": "annual.024@northstar.example",
+      "firstname": "Contact024",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-25T00:00:00Z",
+    "updatedAt": "2025-01-26T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2025",
+    "properties": {
+      "email": "monthly.025@northstar.example",
+      "firstname": "Contact025",
+      "lastname": "Monthly"
+    },
+    "createdAt": "2025-01-26T00:00:00Z",
+    "updatedAt": "2025-01-27T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "2026",
+    "properties": {
+      "email": "annual.026@northstar.example",
+      "firstname": "Contact026",
+      "lastname": "Annual"
+    },
+    "createdAt": "2025-01-27T00:00:00Z",
+    "updatedAt": "2025-01-28T00:00:00Z",
+    "archived": false
+  }
+]

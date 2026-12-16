@@ -25,6 +25,10 @@ Read `README.md` and `AGENTS.md` at the repo root. For an existing case, use
    in `case.yaml` for links with actual values. Check other business constraints separately.
 6. Run the checks below. Report the case path, service URLs, test results, and assumptions.
 
+The CLI automates staging and checks: `uv run python -m scripts.case_factory verify NAME`.
+Use `build NAME --spec PATH` for pre-authored scenario and data, or `build NAME --demo PROFILE`
+for a deterministic example. See the root README for the YAML format.
+
 ## Verify a case
 
 From the repo root, set `case_dir` to the absolute path of the case or staged copy.

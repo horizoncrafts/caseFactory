@@ -1,0 +1,9 @@
+name: harbor-learning
+description: A training company joins learner enrollments with installment and sponsor
+  billing.
+cross_references:
+- from: stripe.customers.metadata.hubspot_contact_id
+  to: hubspot.contacts.id
+- from: stripe.customers.email
+  to: hubspot.contacts.properties.email
+demo_profile: harbor-learning

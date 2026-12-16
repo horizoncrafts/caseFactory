@@ -1,47 +1,14 @@
 import os
-import re
 import shutil
 from pathlib import Path
 
 import yaml
 
 from scripts.check_references import check_references
-from scripts.version import check_version
+from scripts.case_factory import check_layout
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "cases/_template"
-
-
-def check_layout(case: Path):
-    config = yaml.safe_load((case / "case.yaml").read_text())
-    compose = yaml.safe_load((case / "compose.yaml").read_text())
-    assert config["name"] == compose["name"] == case.name
-    assert (case / "scenario.md").is_file() and (case / "README.md").is_file()
-    assert not any(p.is_symlink() for p in case.rglob("*")), f"{case}: copies must be standalone"
-    services = compose["services"]
-    assert services, f"{case}: no services"
-    for folder in ("mockups", "data"):
-        assert {p.name for p in (case / folder).iterdir() if p.is_dir()} == set(services)
-
-    ports = set()
-    for name, service in services.items():
-        mockup = case / "mockups" / name
-        assert service["build"] == f"./mockups/{name}"
-        assert (mockup / "Dockerfile").is_file()
-        assert f"./data/{name}:/data:ro" in service["volumes"]
-        digest, _, notes = (mockup / "VERSION").read_text().partition("\n")
-        assert re.fullmatch(r"[0-9a-f]{12}", digest), name
-        if not notes.strip():
-            check_version(mockup)
-        manifest = yaml.safe_load((mockup / "mockup.yaml").read_text())
-        files = {p.name for p in (case / "data" / name).glob("*.json") if p.is_file()}
-        assert files == {f"{entity}.json" for entity in manifest["entities"]}, name
-        [mapping] = service["ports"]
-        host, container = mapping.split(":")[-2:]
-        assert container == "8000" and 1 <= int(host) <= 65535
-        assert int(host) not in ports, f"duplicate host port {host}"
-        ports.add(int(host))
-    check_references(case)
 
 
 def test_cases():

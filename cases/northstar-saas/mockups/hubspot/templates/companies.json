@@ -1,0 +1,52 @@
+[
+  {
+    "id": "1001",
+    "properties": {
+      "name": "Northstar Analytics Account 01",
+      "domain": "account01.northstar.example"
+    },
+    "createdAt": "2025-01-02T00:00:00Z",
+    "updatedAt": "2025-01-03T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "1002",
+    "properties": {
+      "name": "Northstar Analytics Account 02",
+      "domain": "account02.northstar.example"
+    },
+    "createdAt": "2025-01-03T00:00:00Z",
+    "updatedAt": "2025-01-04T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "1003",
+    "properties": {
+      "name": "Northstar Analytics Account 03",
+      "domain": "account03.northstar.example"
+    },
+    "createdAt": "2025-01-04T00:00:00Z",
+    "updatedAt": "2025-01-05T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "1004",
+    "properties": {
+      "name": "Northstar Analytics Account 04",
+      "domain": "account04.northstar.example"
+    },
+    "createdAt": "2025-01-05T00:00:00Z",
+    "updatedAt": "2025-01-06T00:00:00Z",
+    "archived": false
+  },
+  {
+    "id": "1005",
+    "properties": {
+      "name": "Northstar Analytics Account 05",
+      "domain": "account05.northstar.example"
+    },
+    "createdAt": "2025-01-06T00:00:00Z",
+    "updatedAt": "2025-01-07T00:00:00Z",
+    "archived": false
+  }
+]

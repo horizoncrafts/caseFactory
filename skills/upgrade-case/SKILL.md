@@ -29,3 +29,8 @@ Read `README.md` and `AGENTS.md` at the repo root. Work only on requested servic
 7. Apply only the verified differences. Keep the original available for rollback until the
    final layout and reference checks pass. Report old and new hashes, migrations, preserved
    edits, and verification results.
+
+For an unedited copy with no schema migration, the CLI stages and verifies the replacement:
+`uv run python -m scripts.case_factory upgrade NAME SERVICE [SERVICE ...]`.
+It deliberately stops on local changes, ambiguous version history, and schema changes; follow the
+manual workflow above for those cases.
