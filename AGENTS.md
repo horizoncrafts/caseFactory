@@ -1,11 +1,13 @@
 # Case Factory: agent guide
 
-Read `README.md` first for the concepts: case, mockup, Mockup Library.
+Read`GLOSSARY.md` for project terminology.
 
 ## Rules
 
+- Every piece of added code needs verification and is maintenace burden. Keep this code-light.
+
 - **Annotate local edits** to copies in `cases/<case>/mockups/` or `cases/<case>/runtime/`
-  below the original hash in `VERSION`. Never overwrite annotated copies without approval.
+below the original hash in `VERSION`. Never overwrite annotated copies without approval.
 - **Mockups are self-contained.** No imports between mockups and no shared runtime package; a mockup
 directory must work after being copied anywhere. Shared helpers come from `library/_template/`.
 - **Every mockup change keeps its test suite green** and gets a `CHANGELOG.md` entry. Flag entries that
@@ -13,6 +15,9 @@ change `data_schema/` with **Data schema change** and describe how to migrate ca
 - **Tests derive expected values from the data files**, never hardcoded counts, so the same suite
 validates a case's data via `MOCKUP_DATA_DIR`.
 - Run each mockup's suite in its own pytest process, from the mockup directory.
+- **Keep docs linked and deduplicated.** When adding or substantially editing a `.md` file, link it
+from `README.md` (or its parent doc) and check other `.md` files for duplicated definitions or
+instructions, replacing duplicates with links.
 
 ## Cases
 
@@ -28,9 +33,9 @@ See `library/_template/` for a working example of each convention.
 
 - `mockup.yaml`: name, service, API versions (default is the newest), suggested host port, and
 entities with id fields and cross-entity references.
-- After changing a library component, run `uv run scripts/version.py DIRECTORY --write`,
-  then head its `CHANGELOG.md` entry with the new hash. `VERSION` and `CHANGELOG.md` are
-  excluded from the hash. Omit `--write` to check a directory without changing it.
+- After changing a mockup, runtime, or `_template` in `library/`, run `uv run scripts/version.py DIRECTORY --write`,
+then head its `CHANGELOG.md` entry with the new hash. `VERSION` and `CHANGELOG.md` are
+excluded from the hash. Omit `--write` to check a directory without changing it.
 - Data: one `<entity>.json` file per entity, holding a JSON array, read from `/data` (`MOCKUP_DATA_DIR`).
 It is validated against `data_schema/<entity>.schema.json` and the references at startup; invalid
 data stops the mockup. Mockups are read-only. To change data, restart the mockup on a different data directory.

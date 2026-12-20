@@ -7,38 +7,38 @@ def test_library_versions():
     library = version.LIBRARY
     version.check_version(library / "_template")
     for group in ("mockups", "runtime"):
-        for component in (library / group).glob("*"):
-            if component.is_dir() and not component.name.startswith("."):
-                version.check_version(component)
+        for entry in (library / group).glob("*"):
+            if entry.is_dir() and not entry.name.startswith("."):
+                version.check_version(entry)
 
 
 def test_stamp_preserves_notes_and_ignores_metadata(tmp_path, monkeypatch):
     monkeypatch.setattr(version, "LIBRARY", tmp_path)
-    component = tmp_path / "mockups" / "shop"
-    component.mkdir(parents=True)
-    code = component / "app.py"
+    mockup = tmp_path / "mockups" / "shop"
+    mockup.mkdir(parents=True)
+    code = mockup / "app.py"
     code.write_text("original")
-    stamp = component / "VERSION"
+    stamp = mockup / "VERSION"
     stamp.write_text("old\nlocal note\n")
     with pytest.raises(ValueError, match="VERSION"):
-        version.check_version(component)
+        version.check_version(mockup)
     assert stamp.read_text() == "old\nlocal note\n"
 
-    digest = version.check_version(component, write=True)
+    digest = version.check_version(mockup, write=True)
     assert stamp.read_text() == f"{digest}\nlocal note\n"
-    (component / "CHANGELOG.md").write_text(digest)
-    (component / ".pytest_cache").mkdir()
-    (component / ".pytest_cache" / "state").touch()
-    (component / "app.pyc").touch()
-    assert version.check_version(component) == digest
+    (mockup / "CHANGELOG.md").write_text(digest)
+    (mockup / ".pytest_cache").mkdir()
+    (mockup / ".pytest_cache" / "state").touch()
+    (mockup / "app.pyc").touch()
+    assert version.check_version(mockup) == digest
 
     code.write_text("edited")
     with pytest.raises(ValueError, match="VERSION"):
-        version.check_version(component)
+        version.check_version(mockup)
     code.write_text("original")
-    code.rename(component / "renamed.py")
+    code.rename(mockup / "renamed.py")
     with pytest.raises(ValueError, match="VERSION"):
-        version.check_version(component)
+        version.check_version(mockup)
 
 
 def test_cannot_stamp_case_copy(tmp_path):

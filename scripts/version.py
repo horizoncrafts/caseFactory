@@ -1,4 +1,4 @@
-"""Check a component's content hash. Only library components can be stamped."""
+"""Check a directory's content hash against VERSION. Only library directories can be stamped."""
 
 import argparse
 import hashlib
@@ -31,7 +31,7 @@ def check_version(directory: Path, *, write: bool = False) -> str:
         LIBRARY / "mockups", LIBRARY / "runtime"
     }
     if write and (not in_library or target.is_symlink()):
-        raise ValueError(f"{directory}: only library components can be versioned")
+        raise ValueError(f"{directory}: only library directories can be versioned")
 
     if not write and not target.is_file():
         raise ValueError(f"missing {target}")
