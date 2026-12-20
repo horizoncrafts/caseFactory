@@ -31,7 +31,6 @@ Run `uv run scripts/version.py DIRECTORY` to compare a versioned directory's fil
 After changing a mockup, runtime, or `_template` in `library/`, add `--write` to update its hash. Never restamp a case copy.
 Its first line identifies the library content. Add notes about local changes below that line.
 For a case copy, the version check stops for review if it finds notes or a hash mismatch.
-The hash excludes `VERSION`, `CHANGELOG.md`, and caches. Different hashes do not imply an order.
 
 `uv run scripts/check_references.py cases/NAME` checks `cross_references` in `case.yaml`.
 Each rule requires every non-null scalar at `from` to appear at `to`. Paths use

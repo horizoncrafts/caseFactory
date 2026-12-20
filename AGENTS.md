@@ -1,11 +1,10 @@
 # Case Factory: agent guide
 
-Read`GLOSSARY.md` for project terminology.
+Read `GLOSSARY.md` for project terminology.
 
 ## Rules
 
-- Every piece of added code needs verification and is maintenace burden. Keep this code-light.
-
+- Every piece of added code needs verification and is maintenance burden. Keep this code-light.
 - **Annotate local edits** to copies in `cases/<case>/mockups/` or `cases/<case>/runtime/`
 below the original hash in `VERSION`. Never overwrite annotated copies without approval.
 - **Mockups are self-contained.** No imports between mockups and no shared runtime package; a mockup
@@ -32,7 +31,7 @@ Keep data outside the copied code. Declare cross-service links in `case.yaml` un
 See `library/_template/` for a working example of each convention.
 
 - `mockup.yaml`: name, service, API versions (default is the newest), suggested host port, and
-entities with id fields and cross-entity references.
+entities with id fields and internal references.
 - After changing a mockup, runtime, or `_template` in `library/`, run `uv run scripts/version.py DIRECTORY --write`,
 then head its `CHANGELOG.md` entry with the new hash. `VERSION` and `CHANGELOG.md` are
 excluded from the hash. Omit `--write` to check a directory without changing it.
