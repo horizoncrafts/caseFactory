@@ -25,7 +25,8 @@ Keep data outside the copied code. Declare cross-service links in `case.yaml` un
 
 ## Mockup conventions
 
-See `library/_template/` for a working example of each convention.
+Use [build-service-mockup-template](skills/build-service-mockup-template/SKILL.md) to add a new
+mockup under `library/mockups/`. See `library/_template/` for a working example of each convention.
 
 - `mockup.yaml`: name, service, API versions (default is the newest), suggested host port, and
 entities with id fields and internal references.

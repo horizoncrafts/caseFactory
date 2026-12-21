@@ -18,6 +18,15 @@ skills/              agent workflows
 scripts/             version hashing and cross-service checks
 ```
 
+The reason for having mockups library is to:
+- reduce work when building a case
+- establish some consistency of a service mockups across cases.
+
+## Building mockups
+
+Ask an agent to [build a service mockup template](skills/build-service-mockup-template/SKILL.md)
+for a SaaS service to add it under `library/mockups/`.
+
 ## Building cases
 
 Ask an agent to [build a case](skills/build-case/SKILL.md) with a company scenario and the services you need.

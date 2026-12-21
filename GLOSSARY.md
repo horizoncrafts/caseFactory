@@ -30,5 +30,5 @@
 
 ## Workflows
 
-- **Skill** (`skills/<name>/SKILL.md`): Agent workflow (`build-case`).
+- **Skill** (`skills/<name>/SKILL.md`): Agent workflow (`build-case`, `build-service-mockup-template`).
 - **Mockup test suite** (`tests/`): Four-layer pytest suite (data schema, API contract, live-HTTP `dlt` to DuckDB, two `dlt` clients) run per mockup and reusable against case data via `MOCKUP_DATA_DIR`.
