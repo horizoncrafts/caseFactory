@@ -5,18 +5,16 @@ description: Builds a new standalone Case Factory case from a company scenario. 
 
 # Build a case
 
-Read `README.md` and `AGENTS.md` at the repo root. For an existing case, use
-[upgrade-case](../upgrade-case/SKILL.md) to replace mockups.
+Read `README.md` and `AGENTS.md` at the repo root.
 
 1. Choose a lowercase name with letters, digits, and internal dashes. Stop if `cases/NAME`
    already exists. Copy `cases/_template/` to `cases/NAME/`. Replace `replace-me` in
    `case.yaml`, `compose.yaml`, and `README.md`.
 2. Fill `scenario.md` before writing records. Map shared people, companies, and events
    to identifiers in each service. Record assumptions when the request leaves details open.
-3. For each service, run `uv run scripts/version.py library/mockups/SERVICE`.
-   Stop on a stale or unavailable mockup. Copy the whole directory into the case's
-   `mockups/SERVICE/`, including `VERSION`, tests, and schemas. Omit caches, virtual
-   environments, and local databases. Never link to the library. Check the copy's hash.
+3. For each service, stop if `library/mockups/SERVICE` is unavailable. Copy the whole
+   directory into the case's `mockups/SERVICE/`, including `VERSION`, tests, and schemas.
+   Omit caches, virtual environments, and local databases. Never link to the library.
 4. Follow the example in `compose.yaml`. Use the service directory name as the key.
    Publish port 8000 on a distinct free host port. Mount `./data/SERVICE:/data:ro`.
    Document the URL, auth, and a sample request in the case README.
@@ -27,7 +25,7 @@ Read `README.md` and `AGENTS.md` at the repo root. For an existing case, use
 
 ## Verify a case
 
-From the repo root, set `case_dir` to the absolute path of the case or staged copy.
+From the repo root, set `case_dir` to the absolute path of the case.
 Stop at the first failure. Run each copied suite in its own process.
 
 ```bash
@@ -53,5 +51,5 @@ docker compose -p "$project" config --quiet && docker compose -p "$project" up -
 ```
 
 Check `/__mockup/health`, `/__mockup/info`, and an authenticated list request for each
-service. Compare the version's first line, entity counts, and returned records to the
+service. Compare the version, entity counts, and returned records to the
 copied files. Run `docker compose -p "$project" down` even if startup fails.

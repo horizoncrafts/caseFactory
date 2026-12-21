@@ -18,9 +18,8 @@
 
 ## Versioning
 
-- **Version / content hash** (`VERSION`): 12-character SHA-256 hash of a versioned directory's files (excluding `VERSION`, `CHANGELOG.md`, and caches) on line 1 of `VERSION`. Hashes identify content, not order.
-- **Stamp** (`uv run scripts/version.py DIRECTORY --write`): Writing a library mockup, runtime, or `_template` directory's current content hash to `VERSION`. Never run on case copies.
-- **Version annotation**: Notes below line 1 of a case copy's `VERSION` describing local edits. Stops version checks until reviewed and approved.
+- **Version / content hash** (`VERSION`): 12-character SHA-256 hash of a versioned directory's files (excluding `VERSION`, `CHANGELOG.md`, and caches). Hashes identify content, not order.
+- **Stamp** (`uv run scripts/version.py DIRECTORY --write`): Writing a directory's current content hash to `VERSION`.
 
 ## Data & validation
 
@@ -31,5 +30,5 @@
 
 ## Workflows
 
-- **Skill** (`skills/<name>/SKILL.md`): Agent workflow (`build-case`, `upgrade-case`).
+- **Skill** (`skills/<name>/SKILL.md`): Agent workflow (`build-case`).
 - **Mockup test suite** (`tests/`): Four-layer pytest suite (data schema, API contract, live-HTTP `dlt` to DuckDB, two `dlt` clients) run per mockup and reusable against case data via `MOCKUP_DATA_DIR`.

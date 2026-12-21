@@ -11,4 +11,4 @@ Each mockup reads its own `data/<service>/` at startup. Restart it after changin
 
 List each service's local URL, authentication, and a sample request here.
 `/__mockup/health` and `/__mockup/info` require no authentication.
-Each `mockups/<service>/VERSION` records the source hash and any local changes.
+Each `mockups/<service>/VERSION` records the source hash.

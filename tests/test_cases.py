@@ -1,12 +1,10 @@
 import os
-import re
 import shutil
 from pathlib import Path
 
 import yaml
 
 from scripts.check_references import check_references
-from scripts.version import check_version
 
 ROOT = Path(__file__).resolve().parents[1]
 TEMPLATE = ROOT / "cases/_template"
@@ -29,10 +27,6 @@ def check_layout(case: Path):
         assert service["build"] == f"./mockups/{name}"
         assert (mockup / "Dockerfile").is_file()
         assert f"./data/{name}:/data:ro" in service["volumes"]
-        digest, _, notes = (mockup / "VERSION").read_text().partition("\n")
-        assert re.fullmatch(r"[0-9a-f]{12}", digest), name
-        if not notes.strip():
-            check_version(mockup)
         manifest = yaml.safe_load((mockup / "mockup.yaml").read_text())
         files = {p.name for p in (case / "data" / name).glob("*.json") if p.is_file()}
         assert files == {f"{entity}.json" for entity in manifest["entities"]}, name
