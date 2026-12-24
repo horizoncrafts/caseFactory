@@ -5,6 +5,7 @@ Read `GLOSSARY.md` for project terminology.
 ## Rules
 
 - Every piece of added code needs verification and is maintenance burden. Keep this code-light.
+- The source for skills is the `skills/` folder at root. Keep agent-specific skill definitions consistent.
 - **Mockups are self-contained.** No imports between mockups and no shared runtime package; a mockup
 directory must work after being copied anywhere. Shared helpers come from `library/_template/`.
 - **Every mockup change keeps its test suite green** and gets a `CHANGELOG.md` entry. Flag entries that
