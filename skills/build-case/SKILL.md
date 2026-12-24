@@ -12,9 +12,16 @@ Read `README.md` and `AGENTS.md` at the repo root.
    `case.yaml`, `compose.yaml`, and `README.md`.
 2. Fill `scenario.md` before writing records. Map shared people, companies, and events
    to identifiers in each service. Record assumptions when the request leaves details open.
-3. For each service, stop if `library/mockups/SERVICE` is unavailable. Copy the whole
-   directory into the case's `mockups/SERVICE/`, including `VERSION`, tests, and schemas.
-   Omit caches, virtual environments, and local databases. Never link to the library.
+3. For each service, if `library/mockups/SERVICE` exists, copy it as below. If it is
+   missing, build it with `skills/build-service-mockup-template/SKILL.md`. Use a
+   subagent per missing service when the host can run subagents; otherwise follow
+   that skill directly. Keep that skill's stop-and-ask rules: an existing alias,
+   sibling product, or different API edition, ambiguity about which vendor
+   product/API is requested, or unclear entity scope still stop and report to the
+   user. Do not invent a mockup past those stops. After the library mockup exists,
+   copy the whole directory into the case's `mockups/SERVICE/`, including `VERSION`,
+   tests, and schemas. Omit caches, virtual environments, and local databases.
+   Never link to the library.
 4. Follow the example in `compose.yaml`. Use the service directory name as the key.
    Publish port 8000 on a distinct free host port. Mount `./data/SERVICE:/data:ro`.
    Document the URL, auth, and a sample request in the case README.
